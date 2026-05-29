@@ -14,6 +14,28 @@ const TOKEN_META = {
 };
 
 // Valida una línea según las reglas del PDF de Costeñol
+
+let editor;
+
+window.addEventListener("load", () => {
+
+    editor = CodeMirror.fromTextArea(
+        document.getElementById("code-input"),
+        {
+            lineNumbers: true,
+            theme: "material-darker",
+            lineWrapping: true,
+            autofocus: true
+        } 
+    );
+
+    editor.on("keydown", function(cm, e){
+        if(e.ctrlKey && e.key === "Enter"){
+            compilar();
+        }
+    });
+
+});
 function validarLinea(linea) {
   const s = linea.trim();
   if (!s) return null; // vacía → ok
@@ -77,7 +99,9 @@ function lex(src) {
 function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 function compilar() {
-  const src    = document.getElementById('code-input').value;
+  const src = editor.getValue();
+
+limpiarErrores();
   const lineas = src.split('\n');
   const banner = document.getElementById('result-banner');
   const panel  = document.getElementById('tokens-panel');
@@ -96,6 +120,9 @@ function compilar() {
     const msg = validarLinea(linea);
     if (msg) errores.push({ linea: idx+1, msg });
   });
+  errores.forEach(e => {
+    marcarError(e.linea);
+});
 
   // Lexer
   const tokens = lex(src);
@@ -148,9 +175,7 @@ function compilar() {
   }).join('');
 }
 
-document.getElementById('code-input').addEventListener('keydown', function(e){
-  if (e.ctrlKey && e.key === 'Enter') compilar();
-});
+
 
 function setView(v) {
   document.getElementById('chips-view').style.display = v==='chips' ? 'flex' : 'none';
@@ -167,3 +192,43 @@ function buildLegend() {
 }
 
 buildLegend();
+
+function limpiarErrores(){
+
+    if(!editor) return;
+
+    for(let i = 0; i < editor.lineCount(); i++){
+
+        editor.removeLineClass(
+            i,
+            "background",
+            "error-line"
+        );
+
+        editor.setGutterMarker(
+            i,
+            "CodeMirror-linenumbers",
+            null
+        );
+    }
+}
+
+function marcarError(linea){
+
+    const marker =
+    document.createElement("div");
+
+    marker.innerHTML = "❌";
+
+    editor.addLineClass(
+        linea - 1,
+        "background",
+        "error-line"
+    );
+
+    editor.setGutterMarker(
+        linea - 1,
+        "CodeMirror-linenumbers",
+        marker
+    );
+}
