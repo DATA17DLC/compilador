@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compilador Costeñol</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="funciones.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="logo-mark">LEX</div>
+  <div>
+    <h1>Compilador — <span>Costeñol</span></h1>
+    <div class="subtitle">CUL · Compilador </div>
+  </div>
+  <div class="badge">v2.0</div>
+</header>
+
+<main>
+
+  <!-- Editor -->
+  <div class="panel panel-full">
+    <div class="panel-header">
+      <span class="panel-title">✏️ Escribe tu código Costeñol</span>
+    </div>
+    <div class="panel-body" style="display:flex;flex-direction:column;gap:10px;">
+      <textarea id="code-input" placeholder="Escribe aquí tu código...&#10;&#10;Ejemplo:&#10;num1 Entero;&#10;nombre= Captura.Texto();&#10;Mensaje.Texto(&quot;Hola mundo&quot;);"></textarea>
+      <p class="hint">💡 También puedes usar Ctrl+Enter para compilar</p>
+      <button class="compile-btn" onclick="compilar()">⚡ COMPILAR</button>
+      <div id="result-banner"></div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="panel">
+    <div class="panel-header"><span class="panel-title">Estadísticas</span></div>
+    <div class="panel-body">
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-n accent" id="s-total">—</div><div class="stat-label">tokens</div></div>
+        <div class="stat"><div class="stat-n blue"   id="s-kw">—</div><div class="stat-label">palabras clave</div></div>
+        <div class="stat"><div class="stat-n green"  id="s-id">—</div><div class="stat-label">identificadores</div></div>
+        <div class="stat"><div class="stat-n red"    id="s-err">—</div><div class="stat-label">errores</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Referencia -->
+  <div class="panel">
+    <div class="panel-header"><span class="panel-title">Referencia rápida</span></div>
+    <div class="panel-body">
+      <div class="ref-box">
+        <strong>Tipos:</strong> Entero · Texto · Real · Logico<br>
+        <strong>Declarar:</strong> varNombre Tipo;<br>
+        <strong>Captura:</strong> var= Captura.Tipo();<br>
+        <strong>Salida:</strong> Mensaje.Texto("…");<br>
+        <strong>Asignación:</strong> var=valor; · var=a+(b*c);<br>
+        <strong>Real:</strong> pi=3,1416; (con coma)
+      </div>
+    </div>
+  </div>
+
+  <!-- Tokens (oculto hasta compilar) -->
+  <div class="panel panel-full" id="tokens-panel" style="display:none;">
+    <div class="panel-header">
+      <span class="panel-title">Tokens generados</span>
+      <div class="view-toggle">
+        <button class="view-btn active" id="btn-chips" onclick="setView('chips')">chips</button>
+        <button class="view-btn"        id="btn-table" onclick="setView('table')">tabla</button>
+      </div>
+    </div>
+    <div class="panel-body" style="padding:12px;">
+      <div id="chips-view"></div>
+      <div id="table-view">
+        <table>
+          <thead><tr><th>#</th><th>Token</th><th>Tipo</th><th>Posición</th><th>Descripción</th></tr></thead>
+          <tbody id="tok-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+
+</main>
+
+</body>
+</html>
